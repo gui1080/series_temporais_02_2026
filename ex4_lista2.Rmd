@@ -1,0 +1,88 @@
+---
+title: "ex4_lista2"
+output: html_document
+date: "2026-12-11"
+---
+
+```{r}
+
+set.seed(2112)
+```
+
+## X é AR(1)
+
+```{r}
+
+n <- 1000
+beta <- 0.3
+mu <- 5
+
+# Processo estacionário AR(1)
+X <- mu + arima.sim(model = list(ar = 0.5), n = n)
+
+# Inicialização
+Y <- numeric(n)
+Y[1] <- X[1]
+
+# Construção de Y_t
+for (t in 2:n) {
+  Y[t] <- beta * X[t] + (1 - beta) * Y[t - 1]
+}
+```
+
+```{r}
+
+# Média e variância
+mean(Y)
+var(Y)
+```
+
+```{r}
+
+# Comparação com X
+mean(X)
+var(X)
+```
+
+```{r}
+
+plot(X)
+plot(Y)
+```
+
+## X é MA(1)
+
+```{r}
+
+n <- 1000000
+beta <- 0.3
+mu <- 5
+
+X <- 5 + arima.sim(
+  model = list(ma = 0.7),
+  n = n
+)
+
+# Inicialização
+Y <- numeric(n)
+Y[1] <- X[1]
+
+# Construção de Y_t
+for (t in 2:n) {
+  Y[t] <- beta * X[t] + (1 - beta) * Y[t - 1]
+}
+```
+
+```{r}
+
+# Média e variância
+mean(Y)
+var(Y)
+```
+
+```{r}
+
+# Comparação com X
+mean(X)
+var(X)
+```
